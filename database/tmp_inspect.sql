@@ -1,0 +1,7 @@
+SHOW TABLES;
+SHOW COLUMNS FROM trips;
+SHOW COLUMNS FROM stations;
+SHOW COLUMNS FROM buses;
+SHOW COLUMNS FROM company_users;
+SELECT COUNT(*) AS stations FROM stations;
+SELECT COUNT(*) AS trips FROM trips;

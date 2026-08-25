@@ -1,0 +1,49 @@
+<?php
+
+require_once __DIR__ . '/../models/Booking.php';
+
+class BookingController {
+    private $bookingModel;
+
+    public function __construct() {
+        $this->bookingModel = new Booking();
+    }
+
+    public function createBooking(array $user) {
+        // Lire les données POST (JSON)
+        $input = json_decode(file_get_contents('php://input'), true);
+
+        $tripId = isset($input['trip_id']) ? (int)$input['trip_id'] : 0;
+        $seatNumber = isset($input['seat_number']) ? trim($input['seat_number']) : '';
+        $passengerName = isset($input['passenger_name']) ? trim($input['passenger_name']) : '';
+        $passengerPhone = isset($input['passenger_phone']) ? trim($input['passenger_phone']) : '';
+
+        if ($tripId <= 0 || empty($seatNumber)) {
+            $this->jsonResponse(400, [
+                'error' => 'trip_id et seat_number sont obligatoires.'
+            ]);
+            return;
+        }
+
+        $result = $this->bookingModel->createBooking($tripId, $seatNumber, $passengerName, $passengerPhone, (int) $user['id']);
+
+        if (isset($result['error'])) {
+            $this->jsonResponse(400, $result);
+            return;
+        }
+
+        $this->jsonResponse(201, $result);
+    }
+
+    public function getMyBookings(array $user): void
+    {
+        $this->jsonResponse(200, $this->bookingModel->getByClient((int) $user['id']));
+    }
+
+    private function jsonResponse($statusCode, $data) {
+        http_response_code($statusCode);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($data);
+        exit;
+    }
+}
