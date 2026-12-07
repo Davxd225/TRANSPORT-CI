@@ -1,6 +1,7 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
@@ -104,15 +105,31 @@ try {
     }
 
     $plainToken = bin2hex(random_bytes(32));
+    $tokenHash = hash('sha256', $plainToken);
     $insertToken = $pdo->prepare('INSERT INTO auth_tokens (user_id, token_hash, expires_at) VALUES (:user_id, :token_hash, DATE_ADD(NOW(), INTERVAL 30 DAY))');
-    $insertToken->execute([':user_id' => $user['id'], ':token_hash' => hash('sha256', $plainToken)]);
+    $insertToken->execute([':user_id' => $user['id'], ':token_hash' => $tokenHash]);
+    try {
+        require_once __DIR__ . '/../models/CompanySession.php';
+        CompanySession::recordForUser(
+            $pdo,
+            (int) $user['id'],
+            $tokenHash,
+            trim((string) $user['first_name'] . ' ' . (string) $user['last_name']),
+            (string) $user['role']
+        );
+    } catch (Throwable $exception) {
+        error_log('Enregistrement de session compagnie impossible : ' . $exception->getMessage());
+    }
     $pdo->commit();
 
     googleAuthResponse(true, '', $plainToken, ['id' => (int) $user['id'], 'nom' => trim($user['first_name'] . ' ' . $user['last_name']), 'role' => $user['role']]);
+
+
 } catch (Throwable $exception) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
     error_log('Erreur google_auth.php : ' . $exception->getMessage());
-    googleAuthResponse(false, 'La connexion Google est momentanément indisponible.', null, null, 500);
+    // ⚠️ ON AFFICHE L'ERREUR DANS LA RÉPONSE POUR LE DIAGNOSTIC
+    googleAuthResponse(false, 'Erreur technique : ' . $exception->getMessage(), null, null, 500);
 }

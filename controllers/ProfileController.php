@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../models/Company.php';
+require_once __DIR__ . '/../models/CompanyActivityLog.php';
 
 class ProfileController
 {
@@ -28,7 +30,39 @@ class ProfileController
         }
 
         try {
+            $previousProfile = $this->userModel->getProfile((int) $user['id']);
             $profile = $this->userModel->updateProfile((int) $user['id'], $firstName, $lastName, $email);
+            $companyModel = new Company();
+            $company = $companyModel->getForUser((int) $user['id']);
+            if (!$company && !empty($user['id_gare'])) {
+                $company = $companyModel->getForStationManager((int) $user['id_gare']);
+            }
+            if ($company && $previousProfile && $profile) {
+                $changes = [];
+                foreach (['first_name', 'last_name', 'email'] as $field) {
+                    if ((string) ($previousProfile[$field] ?? '') !== (string) ($profile[$field] ?? '')) {
+                        $changes[$field] = [
+                            'before' => $previousProfile[$field] ?? '',
+                            'after' => $profile[$field] ?? '',
+                        ];
+                    }
+                }
+                if ($changes) {
+                    try {
+                        (new CompanyActivityLog())->record(
+                            (int) $company['id'],
+                            $user,
+                            'staff.profile.updated',
+                            'Un membre de la compagnie a modifié son profil.',
+                            'user',
+                            (string) $user['id'],
+                            ['changes' => $changes]
+                        );
+                    } catch (Throwable $exception) {
+                        error_log('Company activity log failed: ' . $exception->getMessage());
+                    }
+                }
+            }
             $this->respond(200, $profile);
         } catch (PDOException $exception) {
             if ((int) $exception->errorInfo[1] === 1062) {

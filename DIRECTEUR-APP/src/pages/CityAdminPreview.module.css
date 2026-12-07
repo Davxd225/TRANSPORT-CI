@@ -1,0 +1,18 @@
+.banner {
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+  border: 1px solid #f1a45f66;
+  border-radius: 6px;
+  color: #ffe1c4;
+  background: #e7792426;
+}
+
+.banner strong {
+  font-size: 8px;
+}
+
+.banner span {
+  color: #c2cbd2;
+  font-size: 7px;
+}

@@ -7,10 +7,10 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, X-Requested-With');
 
-function companyRegisterResponse(bool $success, string $message, int $status): never
+function companyRegisterResponse(bool $success, string $message, int $status, array $extra = []): never
 {
     http_response_code($status);
-    echo json_encode(['success' => $success, 'message' => $message], JSON_UNESCAPED_UNICODE);
+    echo json_encode(array_merge(['success' => $success, 'message' => $message], $extra), JSON_UNESCAPED_UNICODE);
     exit;
 }
 
@@ -30,14 +30,15 @@ $firstName = trim((string) ($input['first_name'] ?? ''));
 $lastName = trim((string) ($input['last_name'] ?? ''));
 $email = strtolower(trim((string) ($input['email'] ?? '')));
 $password = (string) ($input['password'] ?? '');
+$phone = trim((string) ($input['phone'] ?? $input['phone_number'] ?? ''));
 $companyName = trim((string) ($input['company_name'] ?? ''));
 
-if ($firstName === '' || $lastName === '' || $companyName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($firstName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     companyRegisterResponse(false, 'Tous les champs obligatoires doivent être valides.', 422);
 }
 
-if (strlen($password) < 8) {
-    companyRegisterResponse(false, 'Le mot de passe doit contenir au moins 8 caractères.', 422);
+if (strlen($password) < 6) {
+    companyRegisterResponse(false, 'Le mot de passe doit contenir au moins 6 caractères.', 422);
 }
 
 try {
@@ -46,33 +47,72 @@ try {
 
     $checkUser = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
     $checkUser->execute([':email' => $email]);
-    if ($checkUser->fetch()) {
-        $pdo->rollBack();
-        companyRegisterResponse(false, 'Cette adresse email est déjà utilisée.', 409);
+    $existingUser = $checkUser->fetch(PDO::FETCH_ASSOC);
+
+    if ($existingUser) {
+        $userId = (int) $existingUser['id'];
+        $updateStmt = $pdo->prepare('UPDATE users SET first_name = :first_name, last_name = :last_name, phone_number = :phone, password_hash = :password_hash, role = "assistant" WHERE id = :id');
+        $updateStmt->execute([
+            ':first_name' => $firstName,
+            ':last_name' => $lastName !== '' ? $lastName : $firstName,
+            ':phone' => $phone !== '' ? $phone : null,
+            ':password_hash' => password_hash($password, PASSWORD_DEFAULT),
+            ':id' => $userId,
+        ]);
+    } else {
+        $insertUser = $pdo->prepare("INSERT INTO users (first_name, last_name, email, phone_number, password_hash, role) VALUES (:first_name, :last_name, :email, :phone, :password_hash, 'assistant')");
+        $insertUser->execute([
+            ':first_name' => $firstName,
+            ':last_name' => $lastName !== '' ? $lastName : $firstName,
+            ':email' => $email,
+            ':phone' => $phone !== '' ? $phone : null,
+            ':password_hash' => password_hash($password, PASSWORD_DEFAULT),
+        ]);
+        $userId = (int) $pdo->lastInsertId();
     }
 
-    $insertUser = $pdo->prepare("INSERT INTO users (first_name, last_name, email, password_hash, role) VALUES (:first_name, :last_name, :email, :password_hash, 'agent')");
-    $insertUser->execute([
-        ':first_name' => $firstName,
-        ':last_name' => $lastName,
-        ':email' => $email,
-        ':password_hash' => password_hash($password, PASSWORD_DEFAULT),
-    ]);
-    $userId = (int) $pdo->lastInsertId();
+    $companyId = null;
+    if ($companyName !== '') {
+        $compStmt = $pdo->prepare('SELECT id FROM companies WHERE name = :name LIMIT 1');
+        $compStmt->execute([':name' => $companyName]);
+        $comp = $compStmt->fetch(PDO::FETCH_ASSOC);
 
-    $insertCompany = $pdo->prepare('INSERT INTO companies (name) VALUES (:name)');
-    $insertCompany->execute([':name' => $companyName]);
-    $companyId = (int) $pdo->lastInsertId();
+        if ($comp) {
+            $companyId = (int) $comp['id'];
+        } else {
+            $insertComp = $pdo->prepare('INSERT INTO companies (name, is_active, rating, reviews_count) VALUES (:name, 1, 0, 0)');
+            $insertComp->execute([':name' => $companyName]);
+            $companyId = (int) $pdo->lastInsertId();
+        }
 
-    $membership = $pdo->prepare("INSERT INTO company_users (company_id, user_id, role) VALUES (:company_id, :user_id, 'owner')");
-    $membership->execute([':company_id' => $companyId, ':user_id' => $userId]);
+        // Link in company_users
+        $linkStmt = $pdo->prepare('INSERT INTO company_users (company_id, user_id, role) VALUES (:company_id, :user_id, "owner") ON DUPLICATE KEY UPDATE role = "owner"');
+        $linkStmt->execute([
+            ':company_id' => $companyId,
+            ':user_id' => $userId,
+        ]);
+    }
+
+    // Insert demo OTP code '123456'
+    if ($phone !== '' || $email !== '') {
+        $cleanPhone = preg_replace('/[^\d+]/', '', $phone);
+        $otpStmt = $pdo->prepare('INSERT INTO otp_verifications (user_id, phone_number, email, code, expires_at, is_verified) VALUES (:user_id, :phone, :email, "123456", DATE_ADD(NOW(), INTERVAL 1 HOUR), 0)');
+        $otpStmt->execute([
+            ':user_id' => $userId,
+            ':phone' => $cleanPhone ?: $phone,
+            ':email' => $email,
+        ]);
+    }
 
     $pdo->commit();
-    companyRegisterResponse(true, 'Compte compagnie créé. Vous pouvez maintenant vous connecter.', 201);
+    companyRegisterResponse(true, 'Compte assistant créé avec succès.', 201, [
+        'user_id' => $userId,
+        'company_id' => $companyId,
+    ]);
 } catch (Throwable $exception) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
     error_log('Erreur company_register.php : ' . $exception->getMessage());
-    companyRegisterResponse(false, 'Impossible de créer le compte compagnie.', 500);
+    companyRegisterResponse(false, 'Impossible de créer le compte compagnie : ' . $exception->getMessage(), 500);
 }

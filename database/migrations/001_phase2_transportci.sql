@@ -80,8 +80,8 @@ CREATE TABLE IF NOT EXISTS bus_seats (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     bus_id INT UNSIGNED NOT NULL,
     seat_number VARCHAR(10) NOT NULL,
-    row_number SMALLINT UNSIGNED NULL,
-    seat_column VARCHAR(5) NULL,
+    `row_number` SMALLINT UNSIGNED NULL,
+    `seat_column` VARCHAR(5) NULL,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     UNIQUE KEY uq_bus_seat (bus_id, seat_number),
     CONSTRAINT fk_bus_seats_bus FOREIGN KEY (bus_id) REFERENCES buses(id) ON DELETE CASCADE

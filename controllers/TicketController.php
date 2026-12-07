@@ -13,12 +13,12 @@ class TicketController {
     }
 
     // La fonction principale qui fait les vérifications
-    public function validateTicket(string $identifier, array $user): array {
+    public function validateTicket(string $identifier, array $user, ?int $stationId = null): array {
         if ($identifier === '') {
             return ['success' => false, 'message' => 'Aucun code de billet reçu.'];
         }
 
-        return $this->ticketModel->validate($identifier, (int) $user['id']);
+        return $this->ticketModel->validate($identifier, (int) $user['id'], $stationId);
     }
 
     public function getTicket(int $ticketId, array $user): void

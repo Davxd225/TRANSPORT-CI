@@ -1,0 +1,12 @@
+{
+  "name": "transportci-workspace",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --prefix DIRECTEUR-APP run dev -- --port 3000",
+    "dev:mobile": "node scripts/dev-mobile-web.cjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^57.0.2"
+  }
+}

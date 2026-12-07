@@ -1,0 +1,918 @@
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; color-scheme: light; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text-primary, #1d2932);
+  background: var(--surface-canvas, #f6f7f4);
+  font-family: 'Geist Variable', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#__next {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.next-dashboard-shell {
+  min-height: 100vh;
+  padding: var(--space-8, 32px) clamp(20px, 6vw, 88px);
+  color: var(--text-primary, #1d2932);
+  background: var(--surface-canvas, #f6f7f4);
+  font-family: 'Geist Variable', 'Segoe UI', sans-serif;
+}
+
+.next-dashboard-shell section {
+  max-width: 980px;
+  margin: var(--space-12, 48px) auto 0;
+}
+
+.next-dashboard-caption {
+  color: var(--text-secondary, #56656d);
+}
+
+.next-dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-4, 16px);
+  margin-top: var(--space-8, 32px);
+}
+
+.next-dashboard-metrics div {
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--border-default, #d9e1e0);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-default, #fff);
+}
+
+.next-dashboard-metrics dt {
+  color: var(--text-secondary, #56656d);
+  font-size: 13px;
+}
+
+.next-dashboard-metrics dd {
+  margin: var(--space-2, 8px) 0 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.next-dashboard-login-shell {
+  display: flex;
+  min-height: 100vh;
+  padding: 0;
+  background: #f8f7fc;
+}
+
+.company-login-page {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(20px, 4vw, 56px);
+  background:
+    radial-gradient(ellipse at 12% 10%, rgb(37 99 235 / 7%), transparent 36%),
+    #f5f7fb;
+}
+
+.company-login-layout {
+  display: grid;
+  width: min(100%, 1120px);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.company-login-intro {
+  padding: 32px 0;
+}
+
+.company-login-card {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(28px, 3.5vw, 44px);
+  border: 1px solid #e3e8ef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(26 45 70 / 8%);
+}
+
+.company-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(34px, 5vw, 64px);
+  color: #172433;
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.company-login-brand img {
+  width: 176px;
+  max-width: 100%;
+  height: 72px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.company-login-eyebrow,
+.company-login-card-heading > span {
+  margin: 0;
+  color: #1d5b78;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.company-login-intro h1 {
+  max-width: 510px;
+  margin: 12px 0 16px;
+  color: #162a38;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.company-login-description {
+  max-width: 470px;
+  margin: 0;
+  color: #5b6b78;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.company-login-benefits {
+  display: grid;
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 0;
+  color: #344b5a;
+  font-size: 14px;
+  list-style: none;
+}
+
+.company-login-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-login-benefits svg {
+  flex: 0 0 auto;
+  color: #19805f;
+}
+
+.company-login-card-heading {
+  margin-bottom: 28px;
+}
+
+.company-login-card-heading h2 {
+  margin: 9px 0 6px;
+  color: #172433;
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.company-login-card h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.company-login-caption {
+  margin: 0;
+  color: #657184;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.company-login-error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.company-login-form {
+  display: grid;
+  gap: 20px;
+}
+
+.company-login-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.company-login-password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.company-login-input-wrap {
+  display: flex;
+  min-width: 0;
+  min-height: 52px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #718096;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.company-login-input-wrap:focus-within {
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 11%);
+}
+
+.company-login-input-wrap > svg {
+  flex: 0 0 auto;
+}
+
+.company-login-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #172433;
+  font: inherit;
+  font-size: 16px;
+}
+
+.company-login-input-wrap input::placeholder {
+  color: #9299a7;
+  opacity: 1;
+}
+
+.company-login-visibility {
+  display: inline-grid;
+  width: 40px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #687789;
+  cursor: pointer;
+}
+
+.company-login-visibility:hover {
+  background: #eef2f7;
+  color: #1d5b78;
+}
+
+.company-login-submit-wrap {
+  padding-top: 2px;
+}
+
+.company-login-submit {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 13px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.company-login-submit:hover {
+  background: #1d4ed8;
+}
+
+.company-login-submit:active {
+  transform: scale(0.99);
+}
+
+.company-login-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.company-login-footer {
+  margin-top: 0;
+  padding-top: 18px;
+  border-top: 1px solid #e7ebf0;
+  color: #687789;
+  text-align: center;
+  font-size: 13px;
+}
+
+.company-login-footer p {
+  margin: 0;
+}
+
+.company-login-footer a {
+  color: #1d5b78;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.company-login-footer a:hover {
+  text-decoration: underline;
+}
+
+.company-login-footer .company-login-verify {
+  display: inline-block;
+  margin-top: 10px;
+  color: #687789;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .company-login-page {
+    place-items: start center;
+  }
+
+  .company-login-layout {
+    width: min(100%, 620px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .company-login-intro {
+    padding: 0;
+  }
+
+  .company-login-brand {
+    margin-bottom: 20px;
+  }
+
+  .company-login-brand img {
+    width: 150px;
+    height: 60px;
+  }
+
+  .company-login-intro h1 {
+    max-width: none;
+    margin: 8px 0;
+    font-size: clamp(30px, 5vw, 40px);
+  }
+
+  .company-login-description {
+    max-width: 620px;
+    font-size: 15px;
+  }
+
+  .company-login-benefits {
+    display: none;
+  }
+
+  .company-login-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .company-login-page {
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+
+  .company-login-layout {
+    gap: 18px;
+  }
+
+  .company-login-brand {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+
+  .company-login-brand img {
+    width: 132px;
+    height: 54px;
+  }
+
+  .company-login-eyebrow,
+  .company-login-card-heading > span {
+    font-size: 10px;
+  }
+
+  .company-login-intro h1 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .company-login-description {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .company-login-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgb(26 45 70 / 7%);
+  }
+
+  .company-login-card-heading {
+    margin-bottom: 22px;
+  }
+
+  .company-login-card-heading h2 {
+    font-size: 26px;
+  }
+
+  .company-login-form {
+    gap: 18px;
+  }
+
+  .company-login-submit {
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-login-input-wrap,
+  .company-login-submit {
+    transition: none;
+  }
+}
+
+.company-register-page {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(20px, 4vw, 56px);
+  background:
+    radial-gradient(ellipse at 12% 10%, rgb(37 99 235 / 7%), transparent 36%),
+    #f5f7fb;
+}
+
+.company-register-layout {
+  display: grid;
+  width: min(100%, 1120px);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.company-register-intro {
+  padding: 32px 0;
+}
+
+.company-register-brand {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: clamp(34px, 5vw, 64px);
+}
+
+.company-register-brand img {
+  display: block;
+  width: 176px;
+  max-width: 100%;
+  height: 72px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.company-register-eyebrow,
+.company-register-card-heading > span {
+  color: #1d5b78;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.company-register-intro h1 {
+  max-width: 510px;
+  margin: 12px 0 16px;
+  color: #162a38;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.company-register-description {
+  max-width: 470px;
+  margin: 0;
+  color: #5b6b78;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.company-register-benefits {
+  display: grid;
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 0;
+  color: #344b5a;
+  font-size: 14px;
+  list-style: none;
+}
+
+.company-register-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-register-benefits svg {
+  flex: 0 0 auto;
+  color: #19805f;
+}
+
+.company-register-card {
+  min-width: 0;
+  padding: clamp(24px, 3.2vw, 42px);
+  border: 1px solid #e3e8ef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(26 45 70 / 8%);
+}
+
+.company-register-card-heading {
+  margin-bottom: 24px;
+}
+
+.company-register-card-heading h2 {
+  margin: 8px 0 4px;
+  color: #172433;
+  font-size: clamp(23px, 2.4vw, 29px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.company-register-card-heading p {
+  margin: 0;
+  color: #687789;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.company-register-error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.company-register-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.company-register-company-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.15fr) minmax(170px, 0.85fr);
+  align-items: end;
+  gap: 14px;
+}
+
+.company-register-field {
+  min-width: 0;
+}
+
+.company-register-field-full {
+  grid-column: 1 / -1;
+}
+
+.company-register-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.company-register-field label span {
+  color: #d14343;
+}
+
+.company-register-input-wrap {
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #718096;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.company-register-input-wrap:focus-within {
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 11%);
+}
+
+.company-register-input-wrap > svg {
+  flex: 0 0 auto;
+}
+
+.company-register-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #172433;
+  font: inherit;
+  font-size: 15px;
+}
+
+.company-register-input-wrap input::placeholder {
+  color: #95a0ad;
+  opacity: 1;
+}
+
+.company-register-country {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  color: #526273;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.company-register-phone-wrap {
+  gap: 9px;
+}
+
+.company-register-phone-wrap input {
+  font-variant-numeric: tabular-nums;
+}
+
+.company-register-preview {
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid #dcebe1;
+  border-radius: 12px;
+  background: #173b2d;
+}
+
+.company-register-preview span {
+  color: #c5e0d0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.company-register-preview strong {
+  overflow: hidden;
+  margin-top: 2px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-register-password-toggle {
+  display: grid;
+  width: 36px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-right: -6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #687789;
+  cursor: pointer;
+}
+
+.company-register-password-toggle:hover {
+  background: #eef2f7;
+  color: #1d5b78;
+}
+
+.company-register-hint {
+  margin: 6px 0 0;
+  color: #728093;
+  font-size: 11px;
+}
+
+.company-register-terms {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: 11px;
+  color: #526273;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.company-register-terms input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #2563eb;
+}
+
+.company-register-submit {
+  display: flex;
+  min-height: 52px;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 13px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.company-register-submit:hover {
+  background: #1d4ed8;
+}
+
+.company-register-submit:active {
+  transform: scale(0.99);
+}
+
+.company-register-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.company-register-footer {
+  grid-column: 1 / -1;
+  margin: -2px 0 0;
+  color: #687789;
+  font-size: 13px;
+  text-align: center;
+}
+
+.company-register-footer a {
+  color: #1d5b78;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.company-register-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .company-register-page {
+    place-items: start center;
+  }
+
+  .company-register-layout {
+    width: min(100%, 700px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .company-register-intro {
+    padding: 0;
+  }
+
+  .company-register-brand {
+    margin-bottom: 20px;
+  }
+
+  .company-register-intro h1 {
+    max-width: none;
+    margin: 8px 0;
+    font-size: clamp(30px, 5vw, 40px);
+  }
+
+  .company-register-description {
+    max-width: 620px;
+    font-size: 15px;
+  }
+
+  .company-register-benefits {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .company-register-page {
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+
+  .company-register-layout {
+    gap: 18px;
+  }
+
+  .company-register-brand {
+    margin-bottom: 14px;
+  }
+
+  .company-register-brand img {
+    width: 142px;
+    height: 58px;
+  }
+
+  .company-register-eyebrow,
+  .company-register-card-heading > span {
+    font-size: 10px;
+  }
+
+  .company-register-intro h1 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .company-register-description {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .company-register-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgb(26 45 70 / 7%);
+  }
+
+  .company-register-card-heading {
+    margin-bottom: 20px;
+  }
+
+  .company-register-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .company-register-company-row {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .company-register-field-full,
+  .company-register-terms,
+  .company-register-submit,
+  .company-register-footer {
+    grid-column: 1;
+  }
+
+  .company-register-input-wrap input {
+    font-size: 16px;
+  }
+
+  .company-register-submit {
+    gap: 8px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-register-input-wrap,
+  .company-register-submit {
+    transition: none;
+  }
+}

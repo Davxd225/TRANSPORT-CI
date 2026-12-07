@@ -1,0 +1,521 @@
+/* Keep shared dashboard and sign-in layouts usable at normal desktop zoom. */
+.next-dashboard-shell {
+  padding: 28px clamp(24px, 5vw, 80px);
+}
+
+.next-dashboard-shell > section {
+  margin-top: 40px;
+}
+
+@media (min-width: 721px) {
+  :is(.dg-app, .city-app, .owner-app, .station-app):is(.dg-app, .city-app, .owner-app, .station-app)
+    :is(p, small, span, strong, td, th, label, button, a, input, select, textarea, time) {
+    font-size: max(11px, 0.9em);
+    line-height: 1.4;
+  }
+
+  :is(.dg-app, .city-app, .owner-app, .station-app) :is(h1, h2, h3) {
+    line-height: 1.3;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  .next-dashboard-shell:has(.dg-app, .city-app, .owner-app, .station-app) {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .next-dashboard-shell:has(.dg-app, .city-app, .owner-app, .station-app) > section {
+    display: none;
+  }
+
+  .station-content {
+    padding: 24px clamp(20px, 3vw, 32px) 30px;
+  }
+
+  .station-topbar {
+    height: 58px;
+    gap: 16px;
+    padding: 0 24px;
+  }
+
+  .station-app .station-main .station-search input,
+  .station-app .station-main .station-profile-button strong,
+  .station-app .station-main .station-profile-button small {
+    font-size: 13px;
+  }
+
+  .station-app .station-sidebar .station-brand strong { font-size: 18px; }
+  .station-app .station-sidebar .station-brand small,
+  .station-app .station-sidebar .station-company-switch small,
+  .station-app .station-sidebar .station-assignment small { font-size: 11px; }
+  .station-app .station-sidebar .station-company-switch strong,
+  .station-app .station-sidebar .station-assignment strong { font-size: 13px; }
+  .station-app .station-sidebar .station-nav-label { font-size: 11px; }
+  .station-app .station-sidebar .station-nav-item span { font-size: 13px; }
+
+  .station-search {
+    width: min(390px, 58%);
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .station-page-heading {
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .station-page-heading h1 { font-size: 28px; }
+  .station-app .station-main .station-page-heading p { font-size: 14px; }
+  .station-app .station-main .station-page-heading .station-eyebrow { font-size: 12px; }
+  .station-date { font-size: 12px; }
+
+  .station-management-heading {
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .station-management-heading h2 { font-size: 22px; }
+  .station-app .station-main .station-management-heading p { font-size: 14px; }
+
+  .station-app .station-main .station-management-heading :is(button, a) {
+    min-height: 42px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .station-app .station-summary-cards {
+    gap: 14px;
+  }
+
+  .station-app .station-summary-cards article {
+    gap: 8px;
+    min-height: 142px;
+    align-content: center;
+    padding: 20px;
+  }
+
+  .station-app .station-summary-cards article > span {
+    color: #52616b;
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  .station-app .station-summary-cards article > strong {
+    color: #26343d;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .station-app .station-summary-cards article > small {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .station-list-toolbar {
+    min-height: 58px;
+    padding: 12px 16px;
+  }
+
+  .station-app .station-main .station-list-toolbar > div > strong,
+  .station-app .station-main .station-list-toolbar label input {
+    font-size: 14px;
+  }
+
+  .station-app .station-main .station-table th,
+  .station-app .station-main .station-table td {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .next-dashboard-shell:has(.dg-app, .city-app, .owner-app, .station-app) {
+    padding: 0;
+    background: transparent;
+  }
+
+  .next-dashboard-shell:has(.dg-app, .city-app, .owner-app, .station-app) > section {
+    display: none;
+  }
+
+  .next-dashboard-shell > section {
+    max-width: 1100px;
+  }
+
+  :is(.dg-app, .city-app, .owner-app, .station-app):is(.dg-app, .city-app, .owner-app, .station-app)
+    :is(p, small, span, strong, td, th, label, button, a, input, select, textarea, time) {
+    font-size: max(12px, 0.95em);
+  }
+
+  :is(.dg-app, .city-app, .owner-app, .station-app) :is(h1, h2, h3) {
+    line-height: 1.35;
+  }
+
+  .dg-content,
+  .city-content,
+  .owner-content,
+  .station-content {
+    padding: 24px clamp(22px, 2.5vw, 40px) 28px;
+  }
+
+  .dg-sidebar,
+  .city-sidebar,
+  .owner-sidebar,
+  .station-sidebar {
+    width: 236px;
+    flex-basis: 236px;
+  }
+
+  .dg-sidebar .dg-nav-item,
+  .city-sidebar .city-nav-item,
+  .station-sidebar .station-nav-item,
+  .owner-sidebar .owner-nav-item {
+    min-height: 38px;
+  }
+
+  .city-sidebar .city-nav-item span,
+  .station-sidebar .station-nav-item span {
+    font-size: 12px;
+  }
+
+  .dg-metrics,
+  .city-metrics,
+  .owner-metrics,
+  .station-metrics {
+    gap: 14px;
+  }
+
+  .dg-dashboard-grid,
+  .city-dashboard-grid,
+  .owner-dashboard-grid,
+  .station-dashboard-grid {
+    gap: 14px;
+  }
+
+  .dg-panel-heading h2,
+  .city-panel-heading h2,
+  .owner-panel-heading h2,
+  .station-panel-heading h2 {
+    font-size: 14px;
+  }
+
+  .city-app .city-content .city-panel p { font-size: 12px; }
+  .city-search kbd,
+  .station-search kbd,
+  .dg-search kbd,
+  .owner-search kbd { font-size: 11px; }
+
+  .dg-brand strong { font-size: 19px; }
+  .dg-commission-metrics strong { font-size: clamp(12px, 1.2vw, 16px); }
+  .city-brand strong { font-size: 16px; }
+  .city-metric-card strong { font-size: 15px; }
+  .city-ticket-summary article > strong,
+  .city-report-metrics article > strong { font-size: 16px; }
+  .city-profile-stats strong { font-size: 15px; }
+  .city-weather-detail > strong { font-size: 25px; }
+  .owner-brand strong,
+  .owner-app .owner-company-detail-brand strong { font-size: 17px; }
+  .owner-app .owner-admin-stats strong,
+  .owner-app .owner-metric-card > strong,
+  .owner-app .owner-sa { font-size: 16px; }
+  .owner-active-summary strong { font-size: 16px; }
+  .owner-settlement-metrics strong { font-size: clamp(12px, 1.1vw, 14px); }
+  .station-brand strong,
+  .station-metrics article strong,
+  .station-summary-cards article > strong { font-size: 15px; }
+  .station-cash-hero > div:first-child > strong { font-size: 22px; }
+}
+
+@media (min-width: 721px) and (max-width: 1080px) {
+  .station-metrics-live {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .station-app .station-metrics-live article {
+    gap: 12px;
+    min-height: 126px;
+    padding: 16px;
+  }
+
+  .station-app .station-metrics-live article > div { gap: 6px; }
+  .station-app .station-main .station-metrics-live article small {
+    color: #52616b;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  .station-app .station-main .station-metrics-live article strong {
+    color: #26343d;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .station-app .station-main .station-metrics-live article strong small {
+    color: #64748b;
+    font-size: 14px;
+  }
+  .station-app .station-main .station-metrics-live .station-metric-positive { font-size: 13px; }
+}
+
+@media (max-width: 720px) {
+  .next-dashboard-shell {
+    padding: 20px 16px;
+  }
+
+  .next-dashboard-shell > section {
+    margin-top: 32px;
+  }
+
+  :is(.dg-app, .city-app, .owner-app, .station-app)
+    :is(p, small, span, strong, dt, dd, td, th, label, button, a, input, select, textarea) {
+    font-size: max(11px, 0.85em);
+  }
+
+  :is(.dg-app, .city-app, .owner-app, .station-app) :is(h1, h2, h3) {
+    font-size: max(15px, 0.9em);
+    line-height: 1.3;
+  }
+
+  :is(.dg-app, .city-app, .owner-app, .station-app) :is(input, select, textarea) {
+    font-size: max(16px, 0.9em);
+  }
+
+  .city-app .city-nav-item span,
+  .city-app .city-sidebar-bottom :is(p, small, span, strong),
+  .city-app .city-hero-main :is(p, small),
+  .city-app .city-content .city-panel > p,
+  .city-app .city-metric-card strong span,
+  .city-app .city-report-links button strong {
+    font-size: max(11px, 0.85em);
+  }
+}
+
+.owner-app > .owner-main > .owner-topbar {
+  justify-content: flex-start;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid #e8eae7;
+}
+
+@media (min-width: 721px) and (max-width: 1050px) {
+  .owner-app .owner-content {
+    padding-right: clamp(14px, 2.2vw, 24px);
+    padding-left: clamp(14px, 2.2vw, 24px);
+  }
+
+  .owner-app .owner-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .owner-app .owner-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .owner-app .owner-quick-panel,
+  .owner-app .owner-stats-banner {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .owner-app .owner-quick-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .owner-app .owner-quick-list button {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .owner-app .owner-active-person {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .owner-app .owner-active-person-time {
+    display: none;
+  }
+}
+
+.city-app .city-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "main main"
+    "facts action";
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 122px;
+  padding: 14px 16px;
+}
+
+.city-app .city-hero-art {
+  opacity: 0.45;
+}
+
+.city-app .city-hero-bus {
+  opacity: 0.5;
+}
+
+.city-app .city-hero-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.city-app .city-hero-facts {
+  position: relative;
+  inset: auto;
+  grid-area: facts;
+  align-self: center;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.city-app .city-hero-button {
+  position: relative;
+  inset: auto;
+  grid-area: action;
+  align-self: center;
+  justify-self: end;
+  padding: 8px 11px;
+  color: #39494d;
+  font-size: 11px;
+}
+
+.city-app .city-hero-button:hover {
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .city-app .city-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "facts"
+      "action";
+    gap: 9px;
+    min-height: 0;
+    padding: 12px 10px;
+  }
+
+  .city-app .city-hero-facts {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .city-app .city-hero-facts > span {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 5px;
+    padding: 0 6px;
+  }
+
+  .city-app .city-hero-facts strong {
+    font-size: 10px;
+  }
+
+  .city-app .city-hero-facts small {
+    max-width: none;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .city-app .city-hero-button {
+    justify-self: end;
+  }
+
+  .city-app .city-hero-bus {
+    right: 0;
+    transform: scale(0.68);
+    opacity: 0.15;
+  }
+
+  .city-app .city-palm {
+    opacity: 0.3;
+  }
+}
+
+.station-app .station-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy action";
+  align-items: center;
+  gap: 12px;
+  min-height: 132px;
+  padding: 14px 16px;
+}
+
+.station-app .station-hero-art {
+  opacity: 0.45;
+}
+
+.station-app .station-hero-bus {
+  opacity: 0.5;
+}
+
+.station-app .station-hero-copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.station-app .station-hero-copy > div {
+  min-width: 0;
+}
+
+.station-app .station-hero-meta {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.station-app .station-hero-button {
+  position: relative;
+  inset: auto;
+  grid-area: action;
+  align-self: center;
+  justify-self: end;
+  padding: 8px 11px;
+  color: #39494d;
+  font-size: 11px;
+}
+
+.station-app .station-hero-button:hover {
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .station-app .station-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "action";
+    gap: 10px;
+    min-height: 0;
+    padding: 12px 10px;
+  }
+
+  .station-app .station-hero-meta {
+    gap: 6px 10px;
+  }
+
+  .station-app .station-hero-button {
+    justify-self: end;
+  }
+
+  .station-app .station-hero-bus {
+    right: 0;
+    transform: scale(0.68);
+    opacity: 0.15;
+  }
+
+  .station-app .station-tree {
+    opacity: 0.3;
+  }
+}

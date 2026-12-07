@@ -1,66 +1,140 @@
 <?php
-header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
+declare(strict_types=1);
+
+header('Access-Control-Allow-Origin: *');
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
+    http_response_code(204);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Méthode HTTP non autorisée.']);
     exit;
 }
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../services/PhoneNumber.php';
 
-$db = Database::getInstance();
-$pdo = $db->getConnection();
+$data = json_decode((string) file_get_contents('php://input'), true);
 
-$data = json_decode(file_get_contents('php://input'));
-
-if (!is_object($data) || !isset($data->first_name) || !isset($data->last_name) || !isset($data->email) || !isset($data->password)) {
-    echo json_encode(["success" => false, "message" => "Veuillez remplir tous les champs."]);
-    exit();
+if (!is_array($data)) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Format de données invalide.']);
+    exit;
 }
 
-$firstName = trim((string) $data->first_name);
-$lastName = trim((string) $data->last_name);
-$email = trim((string) $data->email);
-$password = trim((string) $data->password);
+$fullName = trim((string) ($data['nom_complet'] ?? $data['full_name'] ?? ''));
+$firstName = trim((string) ($data['first_name'] ?? ''));
+$lastName = trim((string) ($data['last_name'] ?? ''));
 
-if ($firstName === '' || $lastName === '' || $email === '' || $password === '') {
-    echo json_encode(["success" => false, "message" => "Veuillez remplir tous les champs."]);
-    exit();
+if ($fullName !== '') {
+    $parts = preg_split('/\s+/', $fullName, 2);
+    $firstName = $parts[0] ?? '';
+    $lastName = $parts[1] ?? $parts[0];
+}
+
+$rawPhone = trim((string) ($data['phone'] ?? $data['phone_number'] ?? $data['telephone'] ?? ''));
+$pin = trim((string) ($data['pin'] ?? $data['password'] ?? ''));
+
+if ($firstName === '' || $lastName === '') {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'message' => 'Veuillez renseigner votre nom complet.']);
+    exit;
+}
+
+$phone = PhoneNumber::normalizeIvoryCoast($rawPhone);
+if ($phone === null) {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'message' => 'Veuillez saisir un numéro ivoirien valide à 10 chiffres.']);
+    exit;
+}
+
+if (!preg_match('/^\d{4,6}$/', $pin)) {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'message' => 'Le code PIN doit contenir de 4 à 6 chiffres.']);
+    exit;
+}
+
+$phoneVariants = PhoneNumber::variants($phone);
+$phonePlaceholders = [];
+$phoneParameters = [];
+foreach ($phoneVariants as $index => $phoneVariant) {
+    $placeholder = ':phone_' . $index;
+    $phonePlaceholders[] = $placeholder;
+    $phoneParameters[$placeholder] = $phoneVariant;
 }
 
 try {
-    $check = $pdo->prepare("SELECT id FROM users WHERE email = :email");
-    $check->bindParam(':email', $email);
-    $check->execute();
+    $pdo = Database::getInstance()->getConnection();
+    $pdo->beginTransaction();
 
-    if ($check->fetch()) {
-        echo json_encode(["success" => false, "message" => "Un compte existe déjà avec cet email."]);
-        exit();
+    $checkPhone = $pdo->prepare(
+        'SELECT id FROM users WHERE phone_number IN (' . implode(', ', $phonePlaceholders) . ') LIMIT 1'
+    );
+    $checkPhone->execute($phoneParameters);
+    if ($checkPhone->fetch()) {
+        $pdo->rollBack();
+        http_response_code(409);
+        echo json_encode(['success' => false, 'message' => 'Un compte existe déjà avec ce numéro de téléphone.']);
+        exit;
     }
 
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    $passwordHash = password_hash($pin, PASSWORD_DEFAULT);
+    $stmt = $pdo->prepare(
+        "INSERT INTO users (first_name, last_name, email, phone_number, password_hash, role, is_active)
+         VALUES (:first_name, :last_name, NULL, :phone_number, :password_hash, 'client', 1)"
+    );
+    $stmt->execute([
+        ':first_name' => $firstName,
+        ':last_name' => $lastName,
+        ':phone_number' => $phone,
+        ':password_hash' => $passwordHash,
+    ]);
+    $newUserId = (int) $pdo->lastInsertId();
 
-    $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, password_hash, role) VALUES (:first_name, :last_name, :email, :password_hash, 'client')");
-    $stmt->bindParam(':first_name', $firstName);
-    $stmt->bindParam(':last_name', $lastName);
-    $stmt->bindParam(':email', $email);
-    $stmt->bindParam(':password_hash', $passwordHash);
-    $stmt->execute();
+    $plainToken = bin2hex(random_bytes(32));
+    $tokenHash = hash('sha256', $plainToken);
+    $tokenExpiresAt = (new DateTimeImmutable('+30 days'))->format('Y-m-d H:i:s');
+    $tokenStatement = $pdo->prepare(
+        'INSERT INTO auth_tokens (user_id, token_hash, expires_at) VALUES (:user_id, :token_hash, :expires_at)'
+    );
+    $tokenStatement->execute([
+        ':user_id' => $newUserId,
+        ':token_hash' => $tokenHash,
+        ':expires_at' => $tokenExpiresAt,
+    ]);
+
+    $pdo->commit();
 
     echo json_encode([
-        "success" => true,
-        "message" => "Compte créé avec succès.",
-        "user" => [
-            "first_name" => $firstName,
-            "last_name" => $lastName,
-            "email" => $email,
-            "role" => 'client'
-        ]
-    ]);
-} catch (PDOException $e) {
-    echo json_encode(["success" => false, "message" => "Erreur : " . $e->getMessage()]);
+        'success' => true,
+        'message' => 'Compte créé avec succès.',
+        'token' => $plainToken,
+        'user' => [
+            'id' => $newUserId,
+            'nom' => trim($firstName . ' ' . $lastName),
+            'email' => null,
+            'phone' => $phone,
+            'role' => 'client',
+        ],
+    ], JSON_UNESCAPED_UNICODE);
+} catch (PDOException $exception) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log('Erreur inscription client : ' . $exception->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Erreur serveur.']);
+} catch (Throwable $exception) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log('Erreur inattendue inscription client : ' . $exception->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Erreur serveur.']);
 }
-?>

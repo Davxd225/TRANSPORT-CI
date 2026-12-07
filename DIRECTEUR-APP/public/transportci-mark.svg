@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 205" role="img" aria-labelledby="title">
+  <title id="title">Transport CI</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="7" d="M54 157V81c0-15 10-27 27-31l200-42c38-8 76-8 107 1 19 6 31 22 37 44l22 79c4 14-4 28-19 31l-22 4H69c-9 0-15-4-15-10Z"/>
+    <path stroke-width="5" d="m66 75 213-43c26-5 51-6 71-2l10 52H66Zm304-38 10 2c14 4 22 16 26 31l12 42-48-8ZM66 112h302M346 85v72M103 67v44M151 57v55M201 47v65M250 38v74M50 170h385"/>
+    <path stroke-width="4" d="M34 111H15m19 16H8m26 16H19"/>
+  </g>
+  <path d="m232 68 23-8 13 10 16-2 7 15 15 7-5 17 10 13-9 15 3 18-17 4-10 14-17-7-17 7-9-13-17-4 2-17-9-13 9-14-2-17 16-7Z" fill="#F36B21"/>
+  <g fill="#F8F9F2" stroke="currentColor" stroke-width="6">
+    <circle cx="145" cy="159" r="21"/>
+    <circle cx="354" cy="159" r="21"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="145" cy="159" r="8"/>
+    <circle cx="354" cy="159" r="8"/>
+  </g>
+</svg>
