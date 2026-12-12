@@ -22,7 +22,7 @@ body {
   font-family: 'Geist Variable', 'Segoe UI', sans-serif;
 }
 
-.next-dashboard-shell section {
+.next-dashboard-shell > section {
   max-width: 980px;
   margin: var(--space-12, 48px) auto 0;
 }

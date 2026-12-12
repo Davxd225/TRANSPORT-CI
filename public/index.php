@@ -48,6 +48,12 @@ if ($route === '') {
     $route = '/';
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && in_array($route, ['/', 'index.php'], true)) {
+    $frontendUrl = $_ENV['APP_FRONTEND_URL'] ?? $_SERVER['APP_FRONTEND_URL'] ?? 'http://localhost:3000';
+    header('Location: ' . rtrim((string) $frontendUrl, '/') . '/login', true, 302);
+    exit;
+}
+
 $segments = explode('/', $route);
 $method = $_SERVER['REQUEST_METHOD'];
 

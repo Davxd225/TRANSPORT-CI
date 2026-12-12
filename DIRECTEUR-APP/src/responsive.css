@@ -519,3 +519,50 @@
     opacity: 0.3;
   }
 }
+
+/* Les espaces connectés occupent toute la fenêtre. Les pages internes ne restent plus limitées à 980 px. */
+.next-dashboard-shell:has(.dg-app, .city-app, .owner-app, .station-app) {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+:is(.dg-app, .city-app, .owner-app, .station-app) {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+:is(.dg-main, .city-main, .owner-main, .station-main) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dg-app .dg-content,
+.city-app .city-content,
+.owner-app .owner-content,
+.station-app .station-content {
+  width: 100%;
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+:is(.dg-app, .city-app, .owner-app, .station-app) section {
+  max-width: none;
+}
+
+:is(.owner-admin-table-scroll, .dg-commission-table-scroll, .station-table-scroll, .city-table-scroll) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 720px) {
+  :is(.dg-content, .city-content, .owner-content, .station-content) {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
